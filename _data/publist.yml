@@ -1,3 +1,22 @@
+- title: "<a href='https://sid2697.github.io/q-hop/' style='color: black;'>Q-HOP: Query-Conditioned 3D Hand-Object Pose Estimation in Multi-Object Egocentric Scenes</a>"
+  image: q-hop.gif
+  description: "Given an egocentric image and a query that selects an object (a box, a point, a category, or a box with its category), Q-HOP estimates the 3D pose of both hands and of the queried object, whether it is held or not. On HOT3D, it reduces contact error from 20.4 to 9.9 mm compared with the strongest combined hand-object and object-pose baseline."
+  authors: <b>Siddhant Bansal</b>, <a href='https://zjhterry18.github.io/'>Jiahe Zhao</a>, <a href='https://dimadamen.github.io/'>Dima Damen</a>
+  venue: arXiv preprint, 2026
+  number_link: 4
+  link1:
+    url: https://sid2697.github.io/q-hop/
+    display: Paper (ArXiv)
+  link2:
+    url: https://sid2697.github.io/q-hop/
+    display: Project Page
+  link3:
+    url: https://sid2697.github.io/q-hop/
+    display: Code
+  link4:
+    url: https://sid2697.github.io/q-hop/
+    display: Download Checkpoints
+
 - title: "<a href='https://sid2697.github.io/epic-contact/' style='color: black;'>Towards in-the-wild Egocentric 3D Hand-Object Pose Estimation</a>"
   image: epic-contact.jpg
   description: "We tackle 3D hand–object pose estimation in unconstrained, cluttered, occluded egocentric video. We contribute <a href='https://huggingface.co/datasets/Sid2697/epic-contact'>EPIC-Contact</a>, an in-the-wild dataset with dense bijective 3D hand–object contact, and <a href='https://github.com/Sid2697/HOPformer'>HOPformer</a>, a transformer that conditions object pose on strong hand priors to predict both hands and the object in a single forward pass."

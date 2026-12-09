@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q-HOP: Query-Conditioned 3D Hand-Object Pose Estimation in Multi-Object Egocentric Scenes</title>
+  <meta name="description" content="Q-HOP estimates the 3D pose of both hands and of any queried object, held or not held, from a single egocentric image. The query can be a box, a point, a category, or a box with its category." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Q-HOP: Query-Conditioned 3D Hand-Object Pose Estimation in Multi-Object Egocentric Scenes" />
+  <meta property="og:description" content="One model, any query: Q-HOP estimates both hands and every object you ask about, held or not, from a single egocentric image." />
+  <meta property="og:url" content="https://sid2697.github.io/q-hop/" />
+  <meta property="og:image" content="https://sid2697.github.io/q-hop/assets/figures/og_card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Q-HOP: Query-Conditioned 3D Hand-Object Pose Estimation" />
+  <meta name="twitter:description" content="One model, any query: Q-HOP estimates both hands and every object you ask about, held or not, from a single egocentric image." />
+  <meta name="twitter:image" content="https://sid2697.github.io/q-hop/assets/figures/og_card.jpg" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=1" />
+  <link rel="stylesheet" href="assets/css/qhop.css?v=15" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Q-HOP home">
+        <span>Q-HOP</span>
+      </a>
+      <div class="nav-links">
+        <a href="#method">Method</a>
+        <a href="#explore">Explore</a>
+        <a href="#comparisons">Comparisons</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Cite</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Q-HOP: Query-Conditioned 3D Hand-Object Pose Estimation in<br />Multi-Object Egocentric Scenes</h1>
+        <div class="paper-authors" aria-label="Paper authors and affiliations">
+          <p class="author-list">
+            <a href="https://sid2697.github.io/" target="_blank" rel="noreferrer">Siddhant Bansal</a>,
+            <a href="https://zjhterry18.github.io/" target="_blank" rel="noreferrer">Jiahe Zhao</a>,
+            <a href="https://dimadamen.github.io/" target="_blank" rel="noreferrer">Dima Damen</a>
+          </p>
+          <p class="affiliation-list">
+            <span><a href="https://www.bristol.ac.uk/" target="_blank" rel="noreferrer">University of Bristol</a>, United Kingdom</span>
+          </p>
+        </div>
+        <!-- TODO(owner): link the badge to the arXiv page once it exists. -->
+        <p class="venue-badge"><span>arXiv 2026</span></p>
+        <div class="tldr" role="note" aria-label="Summary">
+          <span class="tldr-label">TL;DR</span>
+          <p>One model, any query: Q-HOP estimates both hands and every object you ask about, held or not, from a single egocentric image.</p>
+        </div>
+        <div class="hero-actions" aria-label="Resources">
+          <!-- TODO(owner): replace the placeholders with links when the arXiv ID, code and checkpoints exist. -->
+          <span class="hero-action is-soon" aria-disabled="true" title="Coming soon"><span aria-hidden="true">📚</span> arXiv <em>soon</em></span>
+          <span class="hero-action is-soon" aria-disabled="true" title="Coming soon"><span aria-hidden="true">&lt;/&gt;</span> Code <em>soon</em></span>
+          <span class="hero-action is-soon" aria-disabled="true" title="Coming soon"><span aria-hidden="true">🤗</span> Download Checkpoints <em>soon</em></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section method-section">
+      <div class="section-heading">
+        <p class="eyebrow">Method</p>
+        <h2>One model for all objects and hands</h2>
+
+      </div>
+
+      <!-- Animated method figure: each button plays its step, with its caption. The pieces of the figure are made by
+           Q-HOP/diagrams/webpage_method_04-12-26/make_method_pieces.py; qhop.js animates them. -->
+      <div class="method-steps" data-ms>
+        <div class="dataset-toggle" role="group" aria-label="Method steps">
+          <button type="button" aria-pressed="false" data-ms-step data-caption="An image encoder turns the image into image tokens. A hand encoder turns the crops of both hands into hand tokens."><b>1</b>Image and hand tokens<i class="sv-timer" aria-hidden="true"></i></button>
+          <button type="button" aria-pressed="false" data-ms-step data-caption="The query encoder maps the query to BBOX, point and category tokens. A BBOX gives a crop of the object and the location of the box in the image. The parts that the query does not give are filled with learned null embeddings."><b>2</b>Query tokens<i class="sv-timer" aria-hidden="true"></i></button>
+          <button type="button" aria-pressed="false" data-ms-step data-caption="A transformer decoder conditions the image tokens on the hand and query tokens through cross-attention."><b>3</b>Decoder<i class="sv-timer" aria-hidden="true"></i></button>
+          <button type="button" aria-pressed="false" data-ms-step data-caption="The pose prediction heads estimate both hands, and the rotation and metric translation of the queried object in the camera frame."><b>4</b>Pose prediction heads<i class="sv-timer" aria-hidden="true"></i></button>
+          <button type="button" aria-pressed="false" data-ms-step data-caption="We train on every object: the same image gives one sample per object, each with its own query. The query type is sampled for each sample, so one model accepts every query type."><b>5</b>Training on every object<i class="sv-timer" aria-hidden="true"></i></button>
+          <button type="button" class="is-active" aria-pressed="true" data-ms-step data-caption="We add losses that also apply to not-held objects: separation, rotation and metric translation. For held objects, contact correspondence makes the predicted hand-to-object displacement match the ground truth."><b>6</b>Losses<i class="sv-timer" aria-hidden="true"></i></button>
+        </div>
+        <figure class="paper-figure paper-figure--wide">
+          <div class="ms-stage" role="img" aria-label="Q-HOP method diagram. (a) The image, two hand crops and the query are encoded into image tokens, hand tokens and query tokens; a decoder with self-attention, cross-attention to hand and query tokens, and feed-forward layers feeds the pose prediction heads, which output both hands and the queried object. (b) During training, the same image gives one sample per object, one query per object. (c) Losses for each queried object: separation, rotation and metric translation for not-held objects, and contact correspondence for held objects.">
+            <div class="ms-core" data-ms-core>
+              <img class="ms-full" src="assets/figures/method/full.webp" width="2386" height="828" alt="" />
+              <svg class="ms-tokens" data-ms-tokens viewBox="0 -2 1193 414" aria-hidden="true"></svg>
+            </div>
+          </div>
+          <figcaption data-ms-caption aria-live="polite"><strong>Q-HOP.</strong> A query (BBOX, Point, Category, or BBOX with its Category) selects an object. The decoder conditions the image tokens on the hand and query tokens, and estimates both hands and the queried object.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="explore" class="section explore-section">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive 3D</p>
+        <h2>Q-HOP and Baselines' Predictions in 3D</h2>
+        <p>Pick a frame and a method. Drag to rotate, or fly to the top view, where errors in depth show.</p>
+      </div>
+
+      <div class="scene-viewer" data-scene-viewer>
+        <div class="clip-thumbs" role="tablist" aria-label="Scenes">
+          <button class="clip-thumb is-active" type="button" role="tab" aria-selected="true" data-sv-scene="hot3d_P0002_c68438ce_000300" data-sv-note="HOT3D. The right hand holds the coffee pot; four objects rest on the table."><img src="assets/scenes/hot3d_P0002_c68438ce_000300/thumb.webp" alt="" loading="lazy" /><span>HOT3D · held and not held</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-sv-scene="hot3d_P0001_9b6feab7_002263" data-sv-note="HOT3D. The right hand holds the mug and the left hand holds the vase."><img src="assets/scenes/hot3d_P0001_9b6feab7_002263/thumb.webp" alt="" loading="lazy" /><span>HOT3D · two hands</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-sv-scene="hot3d_P0001_9b6feab7_002276" data-sv-note="HOT3D, a failure case. Q-HOP misplaces the keyboard, and the black holder is off too; the top view shows it."><img src="assets/scenes/hot3d_P0001_9b6feab7_002276/thumb.webp" alt="" loading="lazy" /><span>HOT3D · failure case</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-sv-scene="oakink2_8adcc137_004573" data-sv-note="OakInk2. The right hand holds the test tube holder and the left hand holds a test tube; four more objects stand on the table."><img src="assets/scenes/oakink2_8adcc137_004573/thumb.webp" alt="" loading="lazy" /><span>OakInk2 · lab</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-sv-scene="oakink2_486fccbc_011985" data-sv-note="OakInk2. The right hand holds a pencil and the left hand holds the pencil sharpener base; the lamp base stands nearby."><img src="assets/scenes/oakink2_486fccbc_011985/thumb.webp" alt="" loading="lazy" /><span>OakInk2 · desk</span></button>
+        </div>
+        <div class="sv-controls">
+          <div class="dataset-toggle" role="group" aria-label="Method">
+            <button type="button" class="is-active" aria-pressed="true" data-sv-method="qhop">Q-HOP<i class="sv-timer" aria-hidden="true"></i></button>
+            <button type="button" aria-pressed="false" data-sv-method="hopformer">HOPformer<i class="sv-timer" aria-hidden="true"></i></button>
+            <button type="button" aria-pressed="false" data-sv-method="yolo6d">YOLO-6D-Pose<i class="sv-timer" aria-hidden="true"></i></button>
+          </div>
+          <div class="dataset-toggle" role="group" aria-label="Show">
+            <button type="button" aria-pressed="false" data-sv-toggle="gt">Ground truth</button>
+            <button type="button" aria-pressed="false" data-sv-toggle="contact">Contact</button>
+          </div>
+          <div class="dataset-toggle" role="group" aria-label="View">
+            <button type="button" data-sv-view="camera">Camera view</button>
+            <button type="button" data-sv-view="top">Top view</button>
+          </div>
+        </div>
+        <div class="sv-stage">
+          <canvas data-sv-canvas role="img" aria-label="3D view of the selected frame with the selected method and the ground truth; drag to rotate"></canvas>
+          <span class="sv-tip" data-sv-tip hidden></span>
+          <p class="sv-status" data-sv-status>Loading scene...</p>
+        </div>
+        <p class="sv-note" data-sv-caption aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="comparisons" class="section comparisons-section">
+      <div class="section-heading">
+        <p class="eyebrow">Side-by-side comparisons</p>
+        <h2>Qualitative Results on HOT3D and OakInk2 clips</h2>
+        <p>
+          <!-- Each clip shows, left to right: the input with BBOX queries, Q-HOP, HOPformer and YOLO-6D-Pose. The top row overlays each method on the image; the bottom row shows the same meshes in 3D, with ground truth on the left.  -->
+          Every method is drawn as predicted. HOPformer estimates one object only; YOLO-6D-Pose estimates no hands. <it>Note that all methods predict at image-level with no temporal information.</it></p>
+      </div>
+
+      <div class="clip-viewer" data-clip-viewer>
+        <div class="clip-thumbs" role="tablist" aria-label="Comparison clips">
+          <button class="clip-thumb is-active" type="button" role="tab" aria-selected="true" data-clip="assets/video/hot3d_P0001_9b6feab7_2141-2290" data-alt="HOT3D clip, compared across Q-HOP, HOPformer and YOLO-6D-Pose"><span class="qual-thumb"><img src="assets/video/hot3d_P0001_9b6feab7_2141-2290.jpg" alt="" loading="lazy" /><svg class="qual-frame-svg" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><rect class="qual-frame-line" x="2.5" y="2.5" width="155" height="95" rx="5" pathLength="100" /></svg></span><span>HOT3D 1</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-clip="assets/video/hot3d_P0011_dbf1ebb7_1002-1151" data-alt="HOT3D clip: a birdhouse toy, a dino toy and a mug on a table, compared across Q-HOP, HOPformer and YOLO-6D-Pose"><span class="qual-thumb"><img src="assets/video/hot3d_P0011_dbf1ebb7_1002-1151.jpg" alt="" loading="lazy" /><svg class="qual-frame-svg" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><rect class="qual-frame-line" x="2.5" y="2.5" width="155" height="95" rx="5" pathLength="100" /></svg></span><span>HOT3D 2</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-clip="assets/video/hot3d_P0002_c68438ce_269-418" data-alt="HOT3D clip: a kitchen table with a bowl, a spatula and several small objects, compared across Q-HOP, HOPformer and YOLO-6D-Pose"><span class="qual-thumb"><img src="assets/video/hot3d_P0002_c68438ce_269-418.jpg" alt="" loading="lazy" /><svg class="qual-frame-svg" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><rect class="qual-frame-line" x="2.5" y="2.5" width="155" height="95" rx="5" pathLength="100" /></svg></span><span>HOT3D 3</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-clip="assets/video/hot3d_P0009_1b21bb01_1931-2080" data-alt="HOT3D clip, compared across Q-HOP, HOPformer and YOLO-6D-Pose"><span class="qual-thumb"><img src="assets/video/hot3d_P0009_1b21bb01_1931-2080.jpg" alt="" loading="lazy" /><svg class="qual-frame-svg" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><rect class="qual-frame-line" x="2.5" y="2.5" width="155" height="95" rx="5" pathLength="100" /></svg></span><span>HOT3D 4</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-clip="assets/video/oakink2_8adcc137_4503-4652" data-alt="OakInk2 clip: lab glassware and a test-tube rack on a green table, compared across Q-HOP, HOPformer and YOLO-6D-Pose"><span class="qual-thumb"><img src="assets/video/oakink2_8adcc137_4503-4652.jpg" alt="" loading="lazy" /><svg class="qual-frame-svg" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><rect class="qual-frame-line" x="2.5" y="2.5" width="155" height="95" rx="5" pathLength="100" /></svg></span><span>OakInk2 1</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-clip="assets/video/oakink2_01857017_7173-7322" data-alt="OakInk2 clip, compared across Q-HOP, HOPformer and YOLO-6D-Pose"><span class="qual-thumb"><img src="assets/video/oakink2_01857017_7173-7322.jpg" alt="" loading="lazy" /><svg class="qual-frame-svg" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><rect class="qual-frame-line" x="2.5" y="2.5" width="155" height="95" rx="5" pathLength="100" /></svg></span><span>OakInk2 2</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-clip="assets/video/oakink2_486fccbc_11911-12060" data-alt="OakInk2 clip, compared across Q-HOP, HOPformer and YOLO-6D-Pose"><span class="qual-thumb"><img src="assets/video/oakink2_486fccbc_11911-12060.jpg" alt="" loading="lazy" /><svg class="qual-frame-svg" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><rect class="qual-frame-line" x="2.5" y="2.5" width="155" height="95" rx="5" pathLength="100" /></svg></span><span>OakInk2 3</span></button>
+        </div>
+        <figure class="clip-stage" role="tabpanel">
+          <video muted playsinline preload="none" poster="assets/video/hot3d_P0001_9b6feab7_2141-2290.jpg" src="assets/video/hot3d_P0001_9b6feab7_2141-2290.mp4" aria-label="HOT3D clip, compared across Q-HOP, HOPformer and YOLO-6D-Pose"></video>
+          <figcaption>Top row, left to right: input with BBOX queries, Q-HOP (ours), HOPformer, YOLO-6D-Pose. Bottom row: ground truth, Q-HOP, HOPformer, YOLO-6D-Pose in 3D.</figcaption>
+        </figure>
+      </div>
+
+    </section>
+
+    <section id="results" class="section results-section">
+      <div class="section-heading">
+        <p class="eyebrow">Results</p>
+        <h2>Better contact, placement and object pose</h2>
+      </div>
+
+      <figure class="bar-chart" data-results-chart>
+        <div class="bar-chart__head">
+          <div class="dataset-toggle" role="tablist" aria-label="Select dataset">
+            <button type="button" class="is-active" role="tab" aria-selected="true" data-dataset="hot3d">HOT3D</button>
+            <button type="button" role="tab" aria-selected="false" data-dataset="oakink2">OakInk2</button>
+            <button type="button" role="tab" aria-selected="false" data-dataset="bothhands">Both hands <span>HOT3D, a different object in each hand</span></button>
+          </div>
+          <div class="dataset-toggle" role="tablist" aria-label="Select metric">
+            <button type="button" class="is-active" role="tab" aria-selected="true" data-metric="cdev">CDev</button>
+            <button type="button" role="tab" aria-selected="false" data-metric="ro">MRRPE<sub>r/o</sub></button>
+            <button type="button" role="tab" aria-selected="false" data-metric="sr05">SR@0.05</button>
+            <button type="button" role="tab" aria-selected="false" data-metric="sr10">SR@0.1</button>
+          </div>
+        </div>
+        <h3 data-chart-title></h3>
+        <p class="bar-chart__def" data-chart-def></p>
+        <ol class="bars" data-bars aria-live="polite"></ol>
+        <figcaption>Selected methods; the paper reports all baselines. Hands for the object-pose methods come from WiLoR. YOLO-6D-Pose uses its own detections; Q-HOP and GDRNPP receive the ground-truth box of each object.</figcaption>
+      </figure>
+
+      <figure class="bar-chart" data-query-chart>
+        <div class="bar-chart__head">
+          <p class="eyebrow">Q-HOP on different queries · HOT3D test set</p>
+          <div class="dataset-toggle" role="tablist" aria-label="Select metric">
+            <button type="button" class="is-active" role="tab" aria-selected="true" data-metric="sr05">SR@0.05</button>
+            <button type="button" role="tab" aria-selected="false" data-metric="ro">MRRPE<sub>r/o</sub></button>
+          </div>
+        </div>
+        <h3 data-chart-title></h3>
+        <ol class="bars" data-bars aria-live="polite"></ol>
+        <figcaption>The same Q-HOP model on the same test objects; only the query changes. Without a query, Q-HOP cannot place the object.</figcaption>
+      </figure>
+    </section>
+
+    <section id="citation" class="section citation-section">
+      <div class="section-heading">
+        <p class="eyebrow">Citation</p>
+        <h2>Cite this work</h2>
+      </div>
+      <div class="bibtex-block">
+        <div class="bibtex-bar">
+          <span class="bibtex-bar-label">BibTeX</span>
+          <button type="button" class="copy-button" data-copy-target="#bibtex-code">Copy</button>
+        </div>
+        <!-- TODO(owner): fill in the arXiv ID. -->
+        <pre class="bibtex" aria-label="BibTeX citation"><code id="bibtex-code">@article{bansal2026qhop,
+  title   = {{Q-HOP}: Query-Conditioned 3D Hand-Object Pose Estimation
+             in Multi-Object Egocentric Scenes},
+  author  = {Bansal, Siddhant and Zhao, Jiahe and Damen, Dima},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Q-HOP: Query-Conditioned 3D Hand-Object Pose Estimation in Multi-Object Egocentric Scenes</p>
+    <div class="hero-actions">
+      <span class="hero-action is-soon" aria-disabled="true" title="Coming soon"><span aria-hidden="true">&lt;/&gt;</span> Code <em>soon</em></span>
+      <span class="hero-action is-soon" aria-disabled="true" title="Coming soon"><span aria-hidden="true">🤗</span> Download Checkpoints <em>soon</em></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/qhop.js?v=10" defer></script>
+  <script src="assets/js/scenes.js?v=9" type="module"></script>
+</body>
+</html>
