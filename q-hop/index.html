@@ -27,8 +27,8 @@
       </a>
       <div class="nav-links">
         <a href="#method">Method</a>
-        <a href="#explore">Explore</a>
         <a href="#comparisons">Comparisons</a>
+        <a href="#explore">Explore</a>
         <a href="#results">Results</a>
         <a href="#citation">Cite</a>
       </div>
@@ -94,45 +94,6 @@
       </div>
     </section>
 
-    <section id="explore" class="section explore-section">
-      <div class="section-heading">
-        <p class="eyebrow">Interactive 3D</p>
-        <h2>Q-HOP and Baselines' Predictions in 3D</h2>
-        <p>Pick a frame and a method. Drag to rotate, or fly to the top view, where errors in depth show.</p>
-      </div>
-
-      <div class="scene-viewer" data-scene-viewer>
-        <div class="clip-thumbs" role="tablist" aria-label="Scenes">
-          <button class="clip-thumb is-active" type="button" role="tab" aria-selected="true" data-sv-scene="hot3d_P0002_c68438ce_000300" data-sv-note="HOT3D. The right hand holds the coffee pot; four objects rest on the table."><img src="assets/scenes/hot3d_P0002_c68438ce_000300/thumb.webp" alt="" loading="lazy" /><span>HOT3D · held and not held</span></button>
-          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-sv-scene="hot3d_P0001_9b6feab7_002263" data-sv-note="HOT3D. The right hand holds the mug and the left hand holds the vase."><img src="assets/scenes/hot3d_P0001_9b6feab7_002263/thumb.webp" alt="" loading="lazy" /><span>HOT3D · two hands</span></button>
-          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-sv-scene="hot3d_P0001_9b6feab7_002276" data-sv-note="HOT3D, a failure case. Q-HOP misplaces the keyboard, and the black holder is off too; the top view shows it."><img src="assets/scenes/hot3d_P0001_9b6feab7_002276/thumb.webp" alt="" loading="lazy" /><span>HOT3D · failure case</span></button>
-          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-sv-scene="oakink2_8adcc137_004573" data-sv-note="OakInk2. The right hand holds the test tube holder and the left hand holds a test tube; four more objects stand on the table."><img src="assets/scenes/oakink2_8adcc137_004573/thumb.webp" alt="" loading="lazy" /><span>OakInk2 · lab</span></button>
-          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-sv-scene="oakink2_486fccbc_011985" data-sv-note="OakInk2. The right hand holds a pencil and the left hand holds the pencil sharpener base; the lamp base stands nearby."><img src="assets/scenes/oakink2_486fccbc_011985/thumb.webp" alt="" loading="lazy" /><span>OakInk2 · desk</span></button>
-        </div>
-        <div class="sv-controls">
-          <div class="dataset-toggle" role="group" aria-label="Method">
-            <button type="button" class="is-active" aria-pressed="true" data-sv-method="qhop">Q-HOP<i class="sv-timer" aria-hidden="true"></i></button>
-            <button type="button" aria-pressed="false" data-sv-method="hopformer">HOPformer<i class="sv-timer" aria-hidden="true"></i></button>
-            <button type="button" aria-pressed="false" data-sv-method="yolo6d">YOLO-6D-Pose<i class="sv-timer" aria-hidden="true"></i></button>
-          </div>
-          <div class="dataset-toggle" role="group" aria-label="Show">
-            <button type="button" aria-pressed="false" data-sv-toggle="gt">Ground truth</button>
-            <button type="button" aria-pressed="false" data-sv-toggle="contact">Contact</button>
-          </div>
-          <div class="dataset-toggle" role="group" aria-label="View">
-            <button type="button" data-sv-view="camera">Camera view</button>
-            <button type="button" data-sv-view="top">Top view</button>
-          </div>
-        </div>
-        <div class="sv-stage">
-          <canvas data-sv-canvas role="img" aria-label="3D view of the selected frame with the selected method and the ground truth; drag to rotate"></canvas>
-          <span class="sv-tip" data-sv-tip hidden></span>
-          <p class="sv-status" data-sv-status>Loading scene...</p>
-        </div>
-        <p class="sv-note" data-sv-caption aria-live="polite"></p>
-      </div>
-    </section>
-
     <section id="comparisons" class="section comparisons-section">
       <div class="section-heading">
         <p class="eyebrow">Side-by-side comparisons</p>
@@ -158,6 +119,45 @@
         </figure>
       </div>
 
+    </section>
+
+    <section id="explore" class="section explore-section">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive 3D</p>
+        <h2>Q-HOP and Baselines' Predictions in 3D</h2>
+        <p>Pick a frame and a method. Drag to rotate, or fly to the top view, where errors in depth show.</p>
+      </div>
+
+      <div class="scene-viewer" data-scene-viewer>
+        <div class="clip-thumbs" role="tablist" aria-label="Scenes">
+          <button class="clip-thumb is-active" type="button" role="tab" aria-selected="true" data-sv-scene="oakink2_8adcc137_004573" data-sv-note="OakInk2. The right hand holds the test tube holder and the left hand holds a test tube; four more objects stand on the table."><img src="assets/scenes/oakink2_8adcc137_004573/thumb.webp" alt="" loading="lazy" /><span>OakInk2 · lab</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-sv-scene="oakink2_486fccbc_011985" data-sv-note="OakInk2. The right hand holds a pencil and the left hand holds the pencil sharpener base; the lamp base stands nearby."><img src="assets/scenes/oakink2_486fccbc_011985/thumb.webp" alt="" loading="lazy" /><span>OakInk2 · desk</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-sv-scene="hot3d_P0009_1b21bb01_001988" data-sv-note="HOT3D. The left hand holds the flask; four objects rest on the table. HOPformer estimates only the flask, far from its true place; YOLO-6D-Pose misses the tomato sauce can."><img src="assets/scenes/hot3d_P0009_1b21bb01_001988/thumb.webp" alt="" loading="lazy" /><span>HOT3D · flask</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-sv-scene="hot3d_P0001_9b6feab7_002194" data-sv-note="HOT3D. The right hand holds the mug and the left hand holds the vase; four objects rest on the table. HOPformer estimates only the mug; YOLO-6D-Pose misses the black holder."><img src="assets/scenes/hot3d_P0001_9b6feab7_002194/thumb.webp" alt="" loading="lazy" /><span>HOT3D · two hands</span></button>
+          <button class="clip-thumb" type="button" role="tab" aria-selected="false" data-sv-scene="hot3d_P0001_9b6feab7_002259" data-sv-note="HOT3D, the same table 2 s later. The right hand holds the mug and the left hand holds the vase; four objects rest on the table. HOPformer estimates only the mug; YOLO-6D-Pose misses the black holder."><img src="assets/scenes/hot3d_P0001_9b6feab7_002259/thumb.webp" alt="" loading="lazy" /><span>HOT3D · two hands, 2 s later</span></button>
+        </div>
+        <div class="sv-controls">
+          <div class="dataset-toggle" role="group" aria-label="Method">
+            <button type="button" class="is-active" aria-pressed="true" data-sv-method="qhop">Q-HOP<i class="sv-timer" aria-hidden="true"></i></button>
+            <button type="button" aria-pressed="false" data-sv-method="hopformer">HOPformer<i class="sv-timer" aria-hidden="true"></i></button>
+            <button type="button" aria-pressed="false" data-sv-method="yolo6d">YOLO-6D-Pose<i class="sv-timer" aria-hidden="true"></i></button>
+          </div>
+          <div class="dataset-toggle" role="group" aria-label="Show">
+            <button type="button" aria-pressed="false" data-sv-toggle="gt">Ground truth</button>
+            <button type="button" aria-pressed="false" data-sv-toggle="contact">Contact</button>
+          </div>
+          <div class="dataset-toggle" role="group" aria-label="View">
+            <button type="button" data-sv-view="camera">Camera view</button>
+            <button type="button" data-sv-view="top">Top view</button>
+          </div>
+        </div>
+        <div class="sv-stage">
+          <canvas data-sv-canvas role="img" aria-label="3D view of the selected frame with the selected method and the ground truth; drag to rotate"></canvas>
+          <span class="sv-tip" data-sv-tip hidden></span>
+          <p class="sv-status" data-sv-status>Loading scene...</p>
+        </div>
+        <p class="sv-note" data-sv-caption aria-live="polite"></p>
+      </div>
     </section>
 
     <section id="results" class="section results-section">
